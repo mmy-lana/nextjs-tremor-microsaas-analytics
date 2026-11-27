@@ -105,6 +105,10 @@ export function BarChart({
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <RechartsBarChart
+              // The wrapper div owns the accessible name (`role="img"` + `ariaLabel`);
+              // Recharts' own focusable surface would add an unnamed "application"
+              // tab stop underneath it, so the accessibility layer stays off.
+              accessibilityLayer={false}
               data={data as BarChartPoint[]}
               margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
               onClick={handleClick}

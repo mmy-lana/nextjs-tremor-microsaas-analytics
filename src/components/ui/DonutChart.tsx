@@ -62,7 +62,9 @@ export function DonutChart({
                 aria-label={ariaLabel}
               >
                 <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
+                  {/* The wrapper owns the accessible name; Recharts' focusable
+                      surface would add an unnamed "application" tab stop. */}
+                  <PieChart accessibilityLayer={false}>
                     <Tooltip
                       isAnimationActive={false}
                       content={({ active, payload }) => {
@@ -96,6 +98,9 @@ export function DonutChart({
                       outerRadius="92%"
                       paddingAngle={2}
                       stroke="none"
+                      // The slice list beside the ring already spells the values
+                      // out, so the pie's own focus stop has nothing to add.
+                      rootTabIndex={-1}
                       isAnimationActive={!prefersReducedMotion}
                       animationDuration={450}
                     >

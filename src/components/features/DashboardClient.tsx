@@ -513,9 +513,13 @@ export default function DashboardClient() {
             onResetFilters={resetFilters}
           />
 
-          <footer className="pb-[env(safe-area-inset-bottom)] text-xs text-zinc-400 dark:text-zinc-500">
-            All data is generated locally in your browser and stored in
-            localStorage. Nothing leaves this device.
+          <footer
+            data-testid="mock-data-disclosure"
+            className="pb-[env(safe-area-inset-bottom)] text-xs text-zinc-400 dark:text-zinc-500"
+          >
+            Demo dashboard: every figure shown is simulated mock data. All data
+            is generated locally in your browser and stored in localStorage.
+            Nothing leaves this device.
           </footer>
         </div>
       </main>

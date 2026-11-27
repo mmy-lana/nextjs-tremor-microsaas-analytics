@@ -97,9 +97,15 @@ export function SegmentedControl<TValue extends string>({
       role="tablist"
       aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
+      // The tray carries no padding and no border of its own: every segment is
+      // already 44px tall, so a padded/bordered tray would make the group 10px
+      // taller than the 44px select and search fields beside it, and five 44px
+      // segments plus padding do not fit the 224px column the filter bar gives
+      // them. The inset ring draws the outline without adding layout height.
       className={cn(
-        'inline-flex min-w-0 items-center gap-1 rounded-xl border border-zinc-200 bg-zinc-100/80 p-1',
-        'dark:border-zinc-800 dark:bg-zinc-900/80',
+        'inline-flex min-w-0 items-stretch overflow-hidden rounded-xl bg-zinc-100/80 p-0',
+        'ring-1 ring-inset ring-zinc-200',
+        'dark:bg-zinc-900/80 dark:ring-zinc-800',
         className,
       )}
     >
@@ -114,7 +120,7 @@ export function SegmentedControl<TValue extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
-              'min-h-11 min-w-11 flex-1 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors',
+              'h-11 min-h-11 min-w-11 flex-1 whitespace-nowrap px-2 text-sm font-medium transition-colors',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500',
               selected
                 ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-50'

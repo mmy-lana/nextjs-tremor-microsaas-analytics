@@ -177,6 +177,9 @@ export function AppHeader({
           <button
             type="button"
             onClick={onOpenAddCustomer}
+            // The label only shows from `sm` up; the icon is aria-hidden, so the
+            // button needs an explicit name at phone widths.
+            aria-label="Add customer"
             data-testid="open-add-customer"
             className={cn(
               'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-3',

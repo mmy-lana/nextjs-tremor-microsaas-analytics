@@ -6,8 +6,17 @@ strictPeerDependencies: false
 # Pin `react-is` to the exact React version so the runtime copy (Recharts
 # declares it as an optional peer) and the copy pulled in transitively through
 # prop-types resolve to a single build.
+#
+# The remaining overrides carry the development toolchain past advisories: it
+# resolves vite 8.3.1, @vitest/mocker 5.0.2 and zod 4.6.5, each one patch
+# behind its fixed release. minimatch is left alone on purpose: its only fixed
+# release is a major (>=11) that the eslint/glob tree does not accept yet, and
+# it is a development-only dependency.
 overrides:
   react-is: 19.3.0
+  vite: 8.3.3
+  '@vitest/mocker': 5.0.3
+  zod: 4.6.6
 
 allowBuilds:
   unrs-resolver: true

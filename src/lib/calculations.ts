@@ -629,8 +629,11 @@ export function computeKpis(
     return { current, previous: null };
   }
 
+  // The previous window's first day sits at offset `2 * windowDays - 1` and its
+  // last day is the current window's boundary day, so the equal-length window
+  // starts at the end of the day *before* that first day.
   const previousFirstDayOffset = window.windowDays * 2 - 1;
-  const previousStartDayEndMs = window.dayEndMs(previousFirstDayOffset);
+  const previousStartDayEndMs = window.dayEndMs(previousFirstDayOffset + 1);
   if (previousStartDayEndMs < window.firstSeededDayMs + (MS_PER_DAY - 1)) {
     return { current, previous: null };
   }

@@ -2,6 +2,8 @@
 
 A high-performance, precision-engineered B2B Micro-SaaS analytics dashboard built with Next.js (App Router), Tailwind CSS v4, and self-contained Recharts data visualization primitives. Engineered to emulate the aesthetic and rigor of Tier-1 financial tools (Vercel, Stripe), featuring double-entry event-sourced ledger reconstruction, cross-tab atomic concurrency, and responsive mobile-first ergonomics.
 
+> **Demo data disclosure:** This dashboard runs entirely on simulated mock data. Every customer, subscription, and financial figure is generated locally in the browser and is fictional — no real customer or revenue data is used.
+
 - Repository: https://github.com/mmy-lana/nextjs-tremor-microsaas-analytics
 - Live Application: https://nextjs-tremor-microsaas-analytics.vercel.app
 

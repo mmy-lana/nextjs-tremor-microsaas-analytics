@@ -56,6 +56,10 @@ export function SparkAreaChart({
       ) : (
         <ResponsiveContainer width="100%" height="100%">
           <RechartsAreaChart
+            // The wrapper div owns the accessible name (`role="img"` + `ariaLabel`);
+            // Recharts' own focusable surface would add an unnamed "application"
+            // tab stop underneath it, so the accessibility layer stays off.
+            accessibilityLayer={false}
             data={data as SparkPoint[]}
             margin={{ top: 2, right: 0, bottom: 0, left: 0 }}
           >

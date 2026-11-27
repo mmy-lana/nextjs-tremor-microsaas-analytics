@@ -259,7 +259,7 @@ export function FilterControlBar({ filters, onChange, onReset }: FilterControlBa
           </select>
         </div>
 
-        <div className="min-w-44 flex-1">
+        <div className="min-w-32 flex-1">
           <label className={labelClass} htmlFor="desktop-search">
             Search
           </label>
