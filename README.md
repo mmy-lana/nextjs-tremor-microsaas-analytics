@@ -105,6 +105,7 @@ src/types/analytics.ts
 
 ```text
 ├── e2e/                           # Playwright end-to-end responsive test suite
+│   ├── reconciliation.spec.ts
 │   └── responsive.spec.ts
 ├── src/
 │   ├── app/                       # Next.js App Router entry points & global styles
@@ -149,7 +150,8 @@ src/types/analytics.ts
 │   │   ├── __tests__/             # Unit test specifications
 │   │   │   ├── calculations.test.ts
 │   │   │   ├── csv.test.ts
-│   │   │   └── ledger.test.ts
+│   │   │   ├── ledger.test.ts
+│   │   │   └── reconciliation.test.ts
 │   │   ├── calculations.ts
 │   │   ├── chartUtils.ts
 │   │   ├── csv.ts
@@ -177,7 +179,7 @@ src/types/analytics.ts
 ### Prerequisites
 
 - Node.js `>=20.9.0`
-- pnpm `>=10.0.0`
+- pnpm `11.x` (pinned as `packageManager: pnpm@11.22.0`; the `pnpm-workspace.yaml` overrides are only honoured from pnpm 11 onwards)
 
 ### Installation
 
@@ -213,9 +215,9 @@ The codebase enforces strict quality gates across compilation, linting, unit tes
 
 | Stage | Command | Target / Standard |
 |---|---|---|
-| Type Checking | `pnpm typecheck` | TypeScript 5.x strict mode with `noUncheckedIndexedAccess` |
+| Type Checking | `pnpm typecheck` | TypeScript 6.x strict mode with `noUncheckedIndexedAccess` |
 | Linting | `pnpm lint` | ESLint flat config with Next.js core web vitals and TypeScript rules |
-| Unit Tests | `pnpm test` | Vitest test runner covering ledger invariant, financial math, mutations, and CSV escaping |
+| Unit Tests | `pnpm test` | Vitest test runner covering ledger invariant, reconciliation, financial math, mutations, and CSV escaping |
 | Production Build | `pnpm build` | Static and dynamic route compilation with zero hydration warnings |
 | End-to-End Tests | `pnpm e2e` | Playwright headless Chromium testing across 360px, 390px, 430px, 768px, 1024px, and 1280px |
 
